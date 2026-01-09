@@ -1,0 +1,36 @@
+:root{--bg:#0b1020;--card:#121833;--text:#e7eaf6;--muted:#acb4d4;--brand:#6ea8fe;--brand2:#4ac3b9;--border:#263057;--danger:#ff6b6b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:linear-gradient(180deg,#0b1020 0%,#0d1326 100%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;line-height:1.5}
+.container{max-width:1100px;margin:0 auto;padding:16px 24px}
+.site-header{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border);background:rgba(10,14,30,.7);backdrop-filter:blur(8px)}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;flex-direction:column}
+.site-header h1{margin:0;font-size:22px}
+.site-header .subtitle{margin:2px 0 0;color:var(--muted);font-size:13px}
+.nav{display:flex;gap:8px}
+.site-footer{border-top:1px solid var(--border);background:rgba(10,14,30,.6);color:var(--muted)}
+.card{background:linear-gradient(180deg,rgba(22,28,56,.95),rgba(16,22,45,.95));border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.25);}
+.card h3{font-size:18px}
+.card p{font-size:14px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:24px 0;flex-wrap:wrap}
+.hero-text h2{margin:0 0 8px}
+.actions{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#0a0f1f;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,.15)}
+.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px dashed var(--border)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:24px 0}
+ul,ol{margin:8px 0 0 18px}
+h3,h4{margin:0 0 8px}
+
+/* Exercise cards */
+.exercise-card h4{margin:0}
+.exercise-card .subtitle{color:var(--muted);margin:4px 0 12px}
+
+/* Responsive tweaks */
+@media (max-width:720px){
+  .site-header h1{font-size:18px}
+  .container{padding:12px 16px}
+}
+
+
+

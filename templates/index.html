@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Physio Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="brand">
+        <h1>Physiotherapy Exercise Assistant</h1>
+        <p class="subtitle">Computer-vision wrist rehab helper</p>
+      </div>
+      <nav class="nav">
+        <a class="btn ghost" href="#exercises">Exercises</a>
+        <a class="btn secondary" href="{{ url_for('run_camera') }}" target="_blank" rel="noopener">Quick start</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card hero">
+      <div class="hero-text">
+        <h2>Welcome</h2>
+        <p>
+          Choose an exercise to see guidance and start the camera assistant.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#exercises">Browse exercises</a>
+          <a class="btn secondary" href="{{ url_for('run_camera') }}" target="_blank" rel="noopener">Quick start</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="exercises" class="card">
+      <h3>Wrist Exercises</h3>
+      <div class="grid">
+        {% for e in exercises %}
+        {% if e.type == "wrist" %}
+        <div class="card exercise-card">
+          <h4>{{ e.name }}</h4>
+          <p class="subtitle">{{ e.desc }}</p>
+          <div class="actions">
+            <a class="btn" href="{{ url_for('exercise_detail', exercise_key=e.key) }}">View details</a>
+            <a class="btn secondary" href="{{ url_for('run_camera') }}?exercise={{ e.key }}" target="_blank" rel="noopener">Start</a>
+          </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="finger-exercises" class="card">
+      <h3>Finger Exercises</h3>
+      <div class="grid">
+        {% for e in exercises %}
+        {% if e.type == "finger" %}
+        <div class="card exercise-card">
+          <h4>{{ e.name }}</h4>
+          <p class="subtitle">{{ e.desc }}</p>
+          <div class="actions">
+            <a class="btn" href="{{ url_for('exercise_detail', exercise_key=e.key) }}">View details</a>
+            <a class="btn secondary" href="{{ url_for('run_camera') }}?exercise={{ e.key }}" target="_blank" rel="noopener">Start</a>
+          </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="forearm-exercises" class="card">
+      <h3>Forearm Exercises</h3>
+      <div class="grid">
+        {% for e in exercises %}
+        {% if e.type == "forearm" %}
+        <div class="card exercise-card">
+          <h4>{{ e.name }}</h4>
+          <p class="subtitle">{{ e.desc }}</p>
+          <div class="actions">
+            <a class="btn" href="{{ url_for('exercise_detail', exercise_key=e.key) }}">View details</a>
+            <a class="btn secondary" href="{{ url_for('run_camera') }}?exercise={{ e.key }}" target="_blank" rel="noopener">Start</a>
+          </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="shoulder-exercises" class="card">
+      <h3>Shoulder Exercises</h3>
+      <div class="grid">
+        {% for e in exercises %}
+        {% if e.type == "shoulder" %}
+        <div class="card exercise-card">
+          <h4>{{ e.name }}</h4>
+          <p class="subtitle">{{ e.desc }}</p>
+          <div class="actions">
+            <a class="btn" href="{{ url_for('exercise_detail', exercise_key=e.key) }}">View details</a>
+            <a class="btn secondary" href="{{ url_for('run_camera') }}?exercise={{ e.key }}" target="_blank" rel="noopener">Start</a>
+          </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="functional-hand-activities" class="card">
+      <h3>Functional Hand Activities</h3>
+      <div class="grid">
+        {% for e in exercises %}
+        {% if e.type == "functional_hand" %}
+        <div class="card exercise-card">
+          <h4>{{ e.name }}</h4>
+          <p class="subtitle">{{ e.desc }}</p>
+          <div class="actions">
+            <a class="btn" href="{{ url_for('exercise_detail', exercise_key=e.key) }}">View details</a>
+            <a class="btn secondary" href="{{ url_for('run_camera') }}?exercise={{ e.key }}" target="_blank" rel="noopener">Start</a>
+          </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h4>Tips</h4>
+        <ul>
+          <li>Warm up 10 seconds</li>
+          <li>Slow, controlled movement</li>
+          <li>Stop if painful</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2025 Physio Assistant</span>
+    </div>
+  </footer>
+</body>
+</html>
+
+
